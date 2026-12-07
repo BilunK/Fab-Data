@@ -11,4 +11,5 @@ await build({
   outfile: 'www/native.js',
 });
 copyFileSync('src/index.html', 'www/index.html');
+copyFileSync('src/logo.png', 'www/logo.png');
 console.log('Web build OK -> www/');
