@@ -12,4 +12,5 @@ await build({
 });
 copyFileSync('src/index.html', 'www/index.html');
 copyFileSync('src/logo.png', 'www/logo.png');
+copyFileSync('src/logo-m.png', 'www/logo-m.png');
 console.log('Web build OK -> www/');
