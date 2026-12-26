@@ -37,6 +37,7 @@ jobs:
           RES=android/app/src/main/res
           find "$RES" -name 'splash.png' -delete
           cp -r resources/android/res/. "$RES"/
+          [ -f "$RES/drawable-nodpi/splash_icon.png" ] || cp "$RES/drawable-nodpi/splash_logo.png" "$RES/drawable-nodpi/splash_icon.png"
           sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"1.0.${{ github.run_number }}\"/" android/app/build.gradle
           grep -nE "versionCode|versionName" android/app/build.gradle
 
