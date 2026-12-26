@@ -121,21 +121,35 @@ td{white-space:nowrap}
 .gear svg{fill:currentColor;stroke:none}
 .th{width:3.9rem;height:2.2rem;border-radius:.5rem;object-fit:cover;flex:none;display:block}
 .ph img{width:8rem;height:4.5rem}
-.ln{display:flex;align-items:center;gap:.6rem}
-.dd0{width:2.9rem;font-size:.72rem;color:var(--mu);line-height:1.3;flex:none}
-.mn{flex:1;min-width:0}
+.row:has(>.ln){padding:0;overflow:hidden}
+.ln{display:flex;align-items:stretch;gap:.6rem}
+.ln>.th{align-self:center}
+.dd0{align-self:stretch;display:flex;align-items:center;justify-content:center;text-align:center;width:3.5rem;padding:0 .3rem;background:rgba(0,0,0,.07);color:var(--tx);font-size:.72rem;line-height:1.3;flex:none}
+:root.d .dd0{background:rgba(0,0,0,.45);color:#c9c9d9}
+.mn{flex:1;min-width:0;align-self:center;padding:.6rem 0}
 .nm2{display:block;font-size:.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mn .pill{font-size:.7rem;padding:.05rem .5rem;margin-top:.15rem}
 .mn .mu{font-size:.72rem}
-.rt{flex:none;max-width:34%;display:flex;flex-direction:column;align-items:flex-end;gap:.2rem;font-size:.8rem;text-align:right}
-.rt .pill{font-size:.7rem}
+.rt{flex:none;max-width:34%;align-self:center;padding-right:.8rem;display:flex;flex-direction:column;align-items:flex-end;gap:.2rem;font-size:.8rem;text-align:right}
 .rb{font-size:.68rem;padding:.05rem .45rem;border-radius:.5rem;background:color-mix(in srgb,#22c55e 28%,transparent);color:#22c55e;font-weight:600}
-.row.wl{background:color-mix(in srgb,#ec4899 15%,var(--cd))}
-.row.dl{background:color-mix(in srgb,#3b82f6 17%,var(--cd))}
+.cb{flex:1;min-width:0;padding:.6rem .8rem .6rem 0}
+.ln2{display:flex;align-items:center;gap:.6rem;margin-bottom:.4rem}
+.big{font-size:1rem;white-space:normal}
+.lic{display:inline-block;font-size:.7rem;font-weight:600;padding:.1rem .55rem;border-radius:.5rem;margin-top:.15rem}
+.lic.p{background:color-mix(in srgb,#22c55e 24%,transparent);color:color-mix(in srgb,#22c55e 65%,var(--tx))}
+.lic.x{background:color-mix(in srgb,#ef4444 24%,transparent);color:color-mix(in srgb,#ef4444 65%,var(--tx))}
+.rgn{font-size:.82rem;font-weight:600}
+.gr{color:#22c55e}
+.row.wl{background:hsl(var(--hw,330) 40% 21%)}
+.row.dn{background:hsl(var(--hd,215) 45% 22%)}
+:root:not(.d) .row.wl{background:hsl(var(--hw,330) 75% 91%)}
+:root:not(.d) .row.dn{background:hsl(var(--hd,215) 75% 91%)}
+.cd .row.in{background:color-mix(in srgb,var(--tx) 5%,transparent)}
+.row.tot{margin-top:.3rem}
 .zb tr:nth-child(odd) td{background:color-mix(in srgb,var(--tx) 6%,transparent)}
 .zb .ft td{background:color-mix(in srgb,var(--ac) 30%,transparent)}
-.zb .row2:nth-child(even){background:color-mix(in srgb,var(--tx) 6%,transparent)}
-.zb .tot{background:color-mix(in srgb,var(--ac) 30%,transparent);border-radius:.6rem;padding:.6rem}
+.zb .row.in:nth-of-type(even){background:color-mix(in srgb,var(--tx) 10%,transparent)}
+.zb .row.tot{background:color-mix(in srgb,var(--ac) 30%,transparent)}
 .gb.g{background:var(--cr,#5ed07a)}
 </style></head><body>
 <header><span></span><div class="lgm" data-a="fab" role="img" aria-label="Fab Data"></div><button class="gear" data-a="gear" aria-label="Ajustes"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M18.74 8.95 L22.31 9.53 L22.31 14.47 L18.74 15.05 L18.92 14.62 L21.04 17.54 L17.54 21.04 L14.62 18.92 L15.05 18.74 L14.47 22.31 L9.53 22.31 L8.95 18.74 L9.38 18.92 L6.46 21.04 L2.96 17.54 L5.08 14.62 L5.26 15.05 L1.69 14.47 L1.69 9.53 L5.26 8.95 L5.08 9.38 L2.96 6.46 L6.46 2.96 L9.38 5.08 L8.95 5.26 L9.53 1.69 L14.47 1.69 L15.05 5.26 L14.62 5.08 L17.54 2.96 L21.04 6.46 L18.92 9.38Z M12 8.6a3.4 3.4 0 1 0 0 6.8a3.4 3.4 0 1 0 0-6.8z"/></svg></button></header>
@@ -156,28 +170,28 @@ TG=['Nuevo','Link','Título','Descripción','FAQs','Renders','Thumbnail','Tags',
 PAL=['#475a8f','#333333','#e1cdf5','#5a4120','#bfe2f8','#b35a00','#1565c0','#6fb09c','#6a3f9e','#ff8a73','#2a6471','#ffd980','#cfeabf','#c4343b'],
 AC=['#7c3aed','#f44336','#ff9800','#fbc02d','#43a047','#00acc1','#8e24aa','#ec407a'],
 vg=p=>'<svg viewBox="0 0 24 24">'+p+'</svg>',
-I={s:vg('<path d="M3 4h2l2.3 10h9.5L19 7H6"/><circle cx="9" cy="19" r="1.2"/><circle cx="17" cy="19" r="1.2"/>'),w:vg('<path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/>'),t:vg('<path d="M5 20v-8M12 20V5M19 20v-5"/>'),c:vg('<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>'),i:vg('<circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/>'),l:vg('<path d="M4 4h8l8 8-8 8-8-8z"/><circle cx="8.5" cy="8.5" r="1"/>'),k:vg('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'),g:vg('<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7.5" stroke-width="3.4" stroke-dasharray="2.3 2.1"/>')},
+I={s:vg('<path d="M3 4h2l2.3 10h9.5L19 7H6"/><circle cx="9" cy="19" r="1.2"/><circle cx="17" cy="19" r="1.2"/>'),w:vg('<path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/>'),t:vg('<path d="M5 20v-8M12 20V5M19 20v-5"/>'),c:vg('<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>'),i:vg('<circle cx="6" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18" cy="12" r="1.3"/>'),l:vg('<path d="M4 4h8l8 8-8 8-8-8z"/><circle cx="8.5" cy="8.5" r="1"/>'),k:vg('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'),g:vg('<path fill="currentColor" stroke="none" fill-rule="evenodd" d="M18.74 8.95 L22.31 9.53 L22.31 14.47 L18.74 15.05 L18.92 14.62 L21.04 17.54 L17.54 21.04 L14.62 18.92 L15.05 18.74 L14.47 22.31 L9.53 22.31 L8.95 18.74 L9.38 18.92 L6.46 21.04 L2.96 17.54 L5.08 14.62 L5.26 15.05 L1.69 14.47 L1.69 9.53 L5.26 8.95 L5.08 9.38 L2.96 6.46 L6.46 2.96 L9.38 5.08 L8.95 5.26 L9.53 1.69 L14.47 1.69 L15.05 5.26 L14.62 5.08 L17.54 2.96 L21.04 6.46 L18.92 9.38Z M12 8.6a3.4 3.4 0 1 0 0 6.8a3.4 3.4 0 1 0 0-6.8z"/>')},
 NV=[['s',I.s,'Ventas'],['w',I.w,'Wishlist'],['t',I.t,'Estadísticas'],['c',I.c,'Cambios'],['i',I.i,'Más']],
 RN=[['y','Este año'],['w','Última semana'],['1','Último mes'],['3','Últimos 3 meses'],['6','Últimos 6 meses'],['12','Último año'],['c','Personalizado']],
 td=iso(new Date()),Y=+td.slice(0,4);
 let D=ld('fabdata',{n:1,l:[],s:[],w:[],c:[],p:[],r:[]}),S=ld('fabset',{th:'s',ac:'#7c3aed',fs:16}),
-P='i',pv='i',F=0,sS=1,wt=0,wl=0,wr='',R={m:'y',a:'',b:''},RR={},V={y:Y,m:+td.slice(5,7)-1};
+P='i',pv='i',F=0,sS=1,wt=0,wl=0,wr='',sf={l:0,d:'a',t:'a'},R={m:'y',a:'',b:''},RR={},V={y:Y,m:+td.slice(5,7)-1};
 const sv=()=>{try{localStorage.setItem('fabdata',JSON.stringify(D))}catch(e){}},
 ss=()=>{try{localStorage.setItem('fabset',JSON.stringify(S))}catch(e){}},
 fg=c=>{let n=parseInt(c.slice(1),16);return .299*(n>>16)+.587*(n>>8&255)+.114*(n&255)>150?'#1a1b1e':'#fff'},
 tp=(t,c,k)=>`<span class="pill" style="background:${c};color:${k||fg(c)}">${t}</span>`,
-LP=t=>tp(t,t=='Personal'?'#cdeabf':'#c62828'),
+LP=t=>`<span class="lic ${t=='Personal'?'p':'x'}">${t}</span>`,
 pl=id=>{let l=D.l.find(l=>l[0]==id);return l?tp(esc(l[1]),l[2],l[4]):'<span class="mu">—</span>'},
-th=id=>{let l=D.l.find(l=>l[0]==id);return l?(l[5]?`<img class="th" src="${l[5]}">`:`<span class="th" style="background:${l[2]}"></span>`):''},nm=id=>esc(D.l.find(l=>l[0]==id)?.[1]||'—'),wk=x=>(!wt||x[2]==wt-1)&&(!wl||x[1]==wl)&&(!wr||x[4]==wr),ago=m=>{let d=new Date();d.setMonth(d.getMonth()-m);return iso(d)},
+th=id=>{let l=D.l.find(l=>l[0]==id),a=l&&l[3]&&!S.nolk?` data-lk="${esc(l[3])}"`:'';return l?(l[5]?`<img class="th"${a} src="${l[5]}">`:`<span class="th"${a} style="background:${l[2]}"></span>`):''},nm=id=>esc(D.l.find(l=>l[0]==id)?.[1]||'—'),wk=x=>(!wt||x[2]==wt-1)&&(!wl||x[1]==wl)&&(!wr||x[4]==wr),ago=m=>{let d=new Date();d.setMonth(d.getMonth()-m);return iso(d)},
 rng=()=>R.m=='y'?[Y+'-01-01',Y+'-12-31']:R.m=='c'?[R.a,R.b]:R.m=='w'?[ago7(),td]:[ago(+R.m),td],
 inR=x=>{let[a,b]=rng();return x[0]>=a&&x[0]<=b},
 rl=()=>R.m=='y'?Y:R.m=='c'?dt(R.a)+' – '+dt(R.b):Object.fromEntries(RN)[R.m],
 months=()=>{let[a,b]=rng(),r=[],y=+a.slice(0,4),m=+a.slice(5,7)-1,e=+b.slice(0,4)*12+ +b.slice(5,7)-1;while(y*12+m<=e){r.push([y,m]);if(++m>11){m=0;y++}}return r},
-ft=k=>D[k].filter(x=>inR(x)&&(P!='t'||!F||x[1]==F)&&(k!='w'||P!='w'||wk(x))),
-vw=k=>D[k].map((x,i)=>[x,i]).filter(([x])=>inR(x)&&(k!='w'||wk(x))).sort((a,b)=>b[0][0].localeCompare(a[0][0])||b[1]-a[1]),
+ft=k=>D[k].filter(x=>inR(x)&&(P!='t'||!F||x[1]==F)&&(k!='w'||P!='w'||wk(x))&&(k!='s'||P!='s'||sk(x))),
+vw=k=>D[k].map((x,i)=>[x,i]).filter(([x])=>inR(x)&&(k!='w'||wk(x))&&(k!='s'||P!='s'||sk(x))).sort((a,b)=>b[0][0].localeCompare(a[0][0])||b[1]-a[1]),
 mo=()=>months().map(([y,m])=>{let k=y+'-'+p2(m+1),s=ft('s').filter(x=>x[0].startsWith(k)),w=ft('w').filter(x=>x[0].startsWith(k)&&x[2]==(P=='w'&&wt==2?1:0));return{l:MN[m].slice(0,3)+(R.m=='y'?'':' '+String(y).slice(2)),n:MN[m]+(R.m=='y'?'':' '+y),s:s.length,d:sum(s,x=>x[2]),w:sum(w,x=>x[3])}}),
 grp=(a,f)=>{let g={};a.forEach(x=>g[x[1]]=(g[x[1]]||0)+f(x));return D.l.filter(l=>g[l[0]]).map(l=>({n:l[1],c:l[2],v:g[l[0]]}))};
-function ap(){let r=document.documentElement;r.classList.toggle('d',S.th=='d'||S.th=='s'&&matchMedia('(prefers-color-scheme:dark)').matches);r.style.setProperty('--ac',S.ac);r.style.setProperty('--af',fg(S.ac));r.style.setProperty('--a2',S.a2||'#22d3ee');r.style.setProperty('--cr',cc('r'));document.body.classList.toggle('zb',!!S.zb);r.style.setProperty('--fs',S.fs+'px');let k=r.classList.contains('d');window.Native?.on&&Native.theme(k,k?'#0d0b1e':'#f3f1fb')}
+function ap(){let r=document.documentElement;r.classList.toggle('d',S.th=='d'||S.th=='s'&&matchMedia('(prefers-color-scheme:dark)').matches);r.style.setProperty('--ac',S.ac);r.style.setProperty('--af',fg(S.ac));r.style.setProperty('--a2',S.a2||'#22d3ee');r.style.setProperty('--cr',cc('r'));r.style.setProperty('--hw',x2h(cc('w'))[0]);r.style.setProperty('--hd',x2h(cc('d'))[0]);document.body.classList.toggle('zb',!!S.zb);r.style.setProperty('--fs',S.fs+'px');let k=r.classList.contains('d');window.Native?.on&&Native.theme(k,k?'#0d0b1e':'#f3f1fb')}
 matchMedia('(prefers-color-scheme:dark)').onchange=ap;
 
 /* gráficos SVG */
@@ -194,7 +208,7 @@ function cpu(c){let[a,b,d]=c.querySelectorAll('input'),x=h2x(+a.value,+b.value,+
 function ddu(d){let v=d.dataset.v.split(',').filter(Boolean),l=d.querySelector('.dl');l.querySelectorAll('div').forEach(e=>e.classList.toggle('on',v.includes(e.dataset.v)));d.querySelector('.dh').innerHTML=(v.length?v.map(k=>l.querySelector(`[data-v="${k}"]`)?.innerHTML??'').join(''):'<span class="mu">Elegir…</span>')+'<em>▾</em>'}
 const dd=(n,o,v,m)=>`<div class="dd" data-n="${n}" data-m="${m?1:0}" data-v="${v}"><button type="button" class="dh"></button><div class="dl" hidden>${o.map(([k,h])=>`<div data-v="${k}">${h}</div>`).join('')}</div></div>`;
 function sheet(t,h,ok,del){let o=document.createElement('div');o.className='ov';
-o.innerHTML=`<div class="sh"><h3>${t}</h3>${h}<div class="bt">${del?'<button class="b2" data-x="del">Eliminar</button>':''}<button class="b2" data-x="no">Cancelar</button><button class="b1" data-x="ok">Guardar</button></div></div>`;
+o.innerHTML=`<div class="sh"><h3>${t}</h3>${h}<div class="bt">${del?'<button class="b2" data-x="del">Eliminar</button>':''}${ok?'<button class="b2" data-x="no">Cancelar</button><button class="b1" data-x="ok">Guardar</button>':'<button class="b2" data-x="no">Cerrar</button>'}</div></div>`;
 document.body.append(o);o.querySelectorAll('.dd').forEach(ddu);o.querySelectorAll('.cp').forEach(cpu);
 o.oninput=e=>{let c=e.target.closest('.cp');c&&cpu(c);lpv(o)};lpv(o);
 o.onchange=e=>{let f=e.target.files?.[0];if(!f)return;let i=new Image;i.onload=()=>{let c=document.createElement('canvas');c.width=192;c.height=108;let q=c.getContext('2d'),cw=Math.min(i.width,i.height*16/9),ch=cw*9/16;q.drawImage(i,(i.width-cw)/2,(i.height-ch)/2,cw,ch,0,0,192,108);let u=c.toDataURL('image/jpeg',.8),h=o.querySelector('[data-n=im]');h.dataset.v=u;h.innerHTML=`<img src="${u}">`};i.src=URL.createObjectURL(f)};
@@ -242,16 +256,16 @@ RW={
 s:x=>`<div class="r1">${th(x[1])}<span class="mu">${dt(x[0])}</span>${pl(x[1])}<b>${m$(x[2])}</b></div><div class="r2"><span class="mu">${x[3]?'☑':'☐'} Rebajado</span>${LP(x[4])}</div>`,
 w:x=>`<div class="r1"><i class="dt" style="background:${x[2]?'#3b82f6':'#ec4899'}"></i><span class="nm">${nm(x[1])}</span><b>${x[3]}</b></div><div class="r2"><span class="mu">${dt(x[0])} · ${x[4]}${x[5]?' · '+esc(x[5]):''}</span></div>`,
 c:x=>`<div class="r1"><span class="mu">${dt(x[0])}</span>${pl(x[1])}</div><div class="r2">${x[2].map(t=>tp(t,'#d9dde3')).join('')}</div>${x[3]?`<p class="nt">${esc(x[3])}</p>`:''}`},
-rows=k=>vw(k).map(([x,i])=>`<div class="row${k=='w'?x[2]?' dl':' wl':''}" data-e="${k}" data-i="${i}">${RW[k](x)}</div>`).join('')||'<p class="mu c">Sin registros en este periodo</p>',
+rows=k=>vw(k).map(([x,i])=>`<div class="row${k=='w'?x[2]?' dn':' wl':''}" data-e="${k}" data-i="${i}">${RW[k](x)}</div>`).join('')||'<p class="mu c">Sin registros en este periodo</p>',
 pg={
-s:()=>{let a=ft('s');return bar('s','Añadir una nueva venta')+`<div class="sum"><div><b>${a.length}</b>ventas</div><div><b>${m$(sum(a,x=>x[2]))}</b>ingresos</div></div>`+rows('s')},
+s:()=>{let a=ft('s');return `<button class="b1 wd" data-a="add" data-k="s">＋ Añadir una nueva venta</button><div class="bar e"><button class="b2" data-a="sf">${sf.l||sf.d!='a'||sf.t!='a'?'Filtro activo':'Filtrar'} ▾</button><button class="b2" data-a="rg">${rl()} ▾</button></div>`+`<div class="sum"><div><b>${a.length}</b>ventas</div><div><b>${m$(sum(a,x=>x[2]))}</b>ingresos</div></div>`+rows('s')},
 w:()=>{let a=mo(),w=ft('w').filter(x=>x[2]==(wt==2?1:0));return bar('w','Añadir wishlist / descarga')+sg('wt',[[0,'Ambos'],[1,'Wishlists'],[2,'Descargas']],wt)+`<button class="b2 wd" data-a="wf">Filtrar${wl||wr?' · activo':''} ▾</button>`
 +cd('Región de las wishlists',pie(Object.keys(RC).map(k=>({n:k,c:rc(k),v:sum(w.filter(x=>x[4]==k),x=>x[3])})),(v,T)=>`${v} (${pc(v,T)})`))
 +cd('Ventas vs Wishlists',`<div class="sg"><button class="${sS?'on':''}" data-a="ts">Ventas</button></div><p class="mu"><span class="pk">● Wishlists</span> <span style="color:#5ed07a">● Ventas</span></p>`+line([{c:'#ec4899',v:a.map(x=>x.w)}].concat(sS?[{c:'#5ed07a',v:a.map(x=>x.s)}]:[]),a.map(x=>x.l)))+rows('w')},
 t:()=>{let a=mo(),T=k=>sum(a,x=>x[k]),ss=D.s.filter(inR),po=vw('p'),L=a.map(x=>x.l);
 return `<div class="bar"><button class="b2" data-a="rg">${rl()} ▾</button><select id="lf"><option value="0">Todos los listings (ALL)</option>${[...D.l].sort((a,b)=>a[1].localeCompare(b[1],'es')).map(l=>`<option value="${l[0]}" ${F==l[0]?'selected':''}>${esc(l[1])}</option>`).join('')}</select></div>`
 +cd('Resumen mensual',tbl(['Mes','Ventas','Dinero','Wishlists'],a.map(x=>['',[x.n,x.s,m$(x.d),x.w]]),['Total',T('s'),m$(T('d')),T('w')]))
-+cd('Cobros de Fab',`<button class="b1 wd" data-a="add" data-k="p">＋ Añadir cobro</button>`+(po.map(([x,i])=>`<div class="row2" data-e="p" data-i="${i}"><div class="r1"><span class="mu">${dt(x[0])}</span><span class="nm">${esc(x[2])||'—'}</span></div><div class="r1"><b class="gr">€${nf(x[1])}</b><span class="mu">${m$(x[3])} en Fab</span></div></div>`).join('')||'<p class="mu c">Sin cobros en este periodo</p>')+`<div class="r1 tot"><b>Total</b><b class="gr" style="margin-left:auto">€${nf(sum(po,([x])=>x[1]))}</b><span class="mu">${m$(sum(po,([x])=>x[3]))}</span></div>`)
++cd('Cobros de Fab',`<button class="b1 wd" data-a="add" data-k="p">＋ Añadir cobro</button>`+(po.map(([x,i])=>`<div class="row in" data-e="p" data-i="${i}"><div class="ln"><div class="dd0">${dl(x[0])}</div><div class="mn"><b class="nm2">${esc(x[2])||'—'}</b><span class="mu">${m$(x[3])} en Fab</span></div><div class="rt"><b class="gr">€${nf(x[1])}</b></div></div></div>`).join('')||'<p class="mu c">Sin cobros en este periodo</p>')+`<div class="row in tot"><div class="ln"><div class="dd0"><b>Total</b></div><div class="mn"><span class="mu">Dólares en Fab</span><b class="nm2">${m$(sum(po,([x])=>x[3]))}</b></div><div class="rt"><span class="mu">Euros</span><b class="gr">€${nf(sum(po,([x])=>x[1]))}</b></div></div></div>`)
 +cd('Número de ventas mensuales',line([{c:'#22b8cf',v:a.map(x=>x.s)}],L))
 +cd('Ganancias mensuales',line([{c:'#7ccf70',v:a.map(x=>x.d),f:x=>'$'+Math.round(x)}],L))
 +cd('Productos más vendidos',pie(grp(ss,()=>1),(v,T)=>`${v}/${T} (${pc(v,T)})`))
@@ -261,7 +275,7 @@ l:()=>`<button class="b1 wd" data-a="add" data-k="l">＋ Añadir listing</button
 k:()=>{let{y,m}=V,o=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate(),sc={},wc={},dc={},cx={},h='',ip=i=>D.r.some(r=>i>=r[0]&&i<=r[1]);
 D.s.forEach(x=>sc[x[0]]=(sc[x[0]]||0)+1);D.w.forEach(x=>{let o=x[2]?dc:wc;o[x[0]]=(o[x[0]]||0)+x[3]});D.c.forEach(x=>cx[x[0]]=(cx[x[0]]||0)+1);
 for(let d=1-o;d<=n;d++){if(d<1){h+='<div></div>';continue}let i=iso(new Date(y,m,d)),g=ky.r&&ip(i);
-h+=`<div><span class="${i==td?'tdy':''}">${d}</span><i class="gb${g?' g':''}${g&&!ip(iso(new Date(y,m,d-1)))?' a':''}${g&&!ip(iso(new Date(y,m,d+1)))?' z':''}"></i>${mk(i,wc,'w','▲')}${mk(i,dc,'d','▼')}${mk(i,sc,'s','●')}${mk(i,cx,'c','⚙')}</div>`}
+h+=`<div data-day="${i}"><span class="${i==td?'tdy':''}">${d}</span><i class="gb${g?' g':''}${g&&!ip(iso(new Date(y,m,d-1)))?' a':''}${g&&!ip(iso(new Date(y,m,d+1)))?' z':''}"></i>${mk(i,wc,'w','♥')}${mk(i,dc,'d','▼')}${mk(i,sc,'s','●')}${mk(i,cx,'c','⚙')}</div>`}
 return `<section class="cd"><div class="cn"><button class="b2" data-a="pm">‹</button><b>${MN[m]} ${y}</b><button class="b2" data-a="nm">›</button></div><div class="cal">${[...'LMXJVSD'].map(x=>`<div class="hd">${x}</div>`).join('')}${h}</div></section><button class="b2 wd" data-a="kf">Elegir qué mostrar ▾</button><button class="b1 wd" data-a="add" data-k="r">＋ Añadir temporada de rebajas</button>`
 +D.r.map((r,i)=>[r,i]).filter(([r])=>r[0]<=iso(new Date(y,m+1,0))&&r[1]>=iso(new Date(y,m,1))).sort((a,b)=>b[0][0].localeCompare(a[0][0])).map(([r,i])=>`<div class="row" data-e="r" data-i="${i}"><div class="r1"><span class="mu">${dt(r[0])} – ${dt(r[1])}</span><span class="pill" style="background:#5ed07a;color:#1a1b1e">${esc(r[2])}</span></div></div>`).join('')},
 i:()=>[['s','Ventas','Registra tus ventas'],['w','Wishlist','Wishlists y descargas'],['t','Estadísticas','Resumen y gráficos'],['c','Cambios','Registro de cambios'],['l','Listings','Tus productos y enlaces'],['k','Calendario','Rebajas y actividad'],['g','Ajustes','Personaliza la app']].map(([k,t,d])=>`<button class="hm" data-p="${k}"><span>${I[k]}</span><span><b>${t}</b><small>${d}</small></span></button>`).join(''),
@@ -269,9 +283,10 @@ g:()=>cd('Tema',sg('th',[['s','Sistema'],['l','Claro'],['d','Oscuro']],S.th)+`<b
 +cd('Tamaño de letra',sg('fz',[[14,'Pequeño'],[16,'Normal'],[18,'Grande'],[20,'Enorme']],S.fs))
 +cd('Franja temporal por defecto',['s','w','t','c'].map(p=>`<button class="b2 wd" data-a="dr" data-v="${p}">${{s:'Ventas',w:'Wishlist',t:'Estadísticas',c:'Cambios'}[p]}: ${(r=>r.m=='c'?dt(r.a)+' – '+dt(r.b):Object.fromEntries(RN)[r.m])(dr0(p))}</button>`).join(''))
 +cd('Formato de fecha',sg('df',[['d','Día-Mes-Año'],['m','Mes-Día-Año'],['y','Año-Mes-Día']],S.df||'d')+sg('ds',[['/','/'],['-','-'],['.','.']],S.ds||'/'))
++cd('Enlace al tocar la foto del listing',sg('lk',[[0,'Activado'],[1,'Desactivado']],S.nolk?1:0))
 +cd('Tablas',sg('zb',[[1,'Filas alternas y total resaltado'],[0,'Normales']],S.zb?1:0))
 +cd('Etiquetas de cambios',`<div class="sg">${TGS().map((t,i)=>`<span data-e="tg" data-i="${i}">${tg(t[0])}</span>`).join('')}</div><button class="b1 wd" data-a="add" data-k="tg">＋ Nueva etiqueta</button>`)
-+cd('Colores',`<button class="b2 wd" data-a="cc">Calendario</button><button class="b2 wd" data-a="rcs">Regiones</button>`)
++cd('Colores y calendario',`<button class="b2 wd" data-a="cc">Calendario</button><button class="b2 wd" data-a="rcs">Regiones</button><button class="b2 wd" data-a="ord">Orden del detalle del día</button>`)
 +cd('Copia de seguridad','<p class="mu" style="white-space:normal;margin-bottom:.6rem">Tus datos se guardan en <b>savedata_fabdata.txt</b>. El archivo para IA es aparte y no sirve para restaurar.</p><div class="bar e"><button class="b1" data-a="ex">Exportar</button><button class="b2" data-a="im">Importar</button></div><button class="b2 wd" data-a="ai">Exportar para IA (análisis)</button>')
 +'<p class="mu c" style="white-space:normal">Hecho por Miguel Palarea y Aida Guerrero</p>'};
 
@@ -289,18 +304,23 @@ cs=(t,L,get,set)=>sheet(t,L.map(([k,n])=>f(n,cp(k,get(k)))).join(''),g=>{L.forEa
 mk=(i,o,k,c)=>ky[k]&&o[i]?`<small style="color:${cc(k)}">${c}${o[i]}</small>`:'',
 fsave=(n,t)=>{if(window.Native?.on)return Native.save(n,t).catch(e=>/cancel/i.test(e?.message)||alert('No se pudo exportar'));let f=new File([t],n,{type:'text/plain'});if(navigator.canShare?.({files:[f]}))navigator.share({files:[f]}).catch(()=>{});else{let a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=n;a.click()}},
 kfs=()=>sheet('Qué mostrar en el calendario',f('Elementos',dd('k',[['r','Rebajas'],['s','Ventas'],['w','Wishlists'],['d','Descargas'],['c','Cambios']],Object.keys(ky).filter(k=>ky[k]).join(),1)),g=>{let v=g('k').split(',');for(let k in ky)ky[k]=+v.includes(k);render()}),
-aix=()=>{let by=(a,i=0)=>[...a].sort((x,y)=>x[i].localeCompare(y[i]));fsave('fabdata_analisis_ia.txt',['# Fab Data: datos para análisis con IA',"# Vendedor de assets 3D en Fab. Ventas en USD, cobros en EUR, fechas AAAA-MM-DD, L = id de listing, separador |.",'# Pide: ¿los cambios subieron/bajaron las ventas o wishlists (compara periodos antes/después por listing)? ¿efecto de cada rebaja? regiones, estacionalidad, consejos.','## LISTINGS id=nombre',D.l.map(l=>l[0]+'='+l[1]).join('; '),'## VENTAS fecha|L|precio|rebajado|licencia',...by(D.s).map(x=>x.join('|')),'## WISHLISTS(W)/DESCARGAS(D) fecha|L|tipo|cantidad|región|país',...by(D.w).map(x=>[x[0],x[1],x[2]?'D':'W',x[3],x[4],x[5]].join('|')),'## CAMBIOS fecha|L|etiquetas|nota',...by(D.c).map(x=>[x[0],x[1],x[2].join(','),[x[4],x[3]].filter(Boolean).join(' - ')].join('|')),'## REBAJAS desde|hasta|nombre',...by(D.r).map(x=>x.join('|')),'## COBROS fecha|eur|concepto|usd_en_fab',...by(D.p).map(x=>x.join('|'))].join('\n'))};
+aix=()=>{let by=(a,i=0)=>[...a].sort((x,y)=>x[i].localeCompare(y[i]));fsave('fabdata_analisis_ia.txt',['# FAB DATA - DATOS COMPLETOS (sin resumir)',"# INSTRUCCIONES PARA LA IA: este archivo contiene TODOS los datos de la app del usuario (vendedor de assets 3D en Fab). No los resumas ni los repitas: ya los tienes. Ventas en USD, cobros en EUR, fechas AAAA-MM-DD, L = id de listing, separador |.",'# AL LEER ESTE ARCHIVO, SIN ANALIZAR NADA TODAVÍA, PREGUNTA AL USUARIO QUÉ QUIERE: 1) resumen general; 2) análisis de rendimiento (ventas, wishlists, descargas, regiones, rebajas y efecto de cada cambio antes/después); 3) sugerencias de nuevos listings; 4) cómo proceder (modificar listings, planes y próximos pasos). Responde solo a lo elegido, citando los datos exactos.','## LISTINGS id=nombre <enlace>',D.l.map(l=>l[0]+'='+l[1]+(l[3]?' <'+l[3]+'>':'')).join('; '),'## VENTAS fecha|L|precio|rebajado|licencia',...by(D.s).map(x=>x.join('|')),'## WISHLISTS(W)/DESCARGAS(D) fecha|L|tipo|cantidad|región|país',...by(D.w).map(x=>[x[0],x[1],x[2]?'D':'W',x[3],x[4],x[5]].join('|')),'## CAMBIOS fecha|L|etiquetas|otro - nota',...by(D.c).map(x=>[x[0],x[1],x[2].join(','),[x[4],x[3]].filter(Boolean).join(' - ')].join('|')),'## REBAJAS desde|hasta|nombre',...by(D.r).map(x=>x.join('|')),'## COBROS fecha|eur|concepto|usd_en_fab',...by(D.p).map(x=>x.join('|'))].join('\n'))},
+sk=x=>(!sf.l||x[1]==sf.l)&&(sf.d=='a'||x[3]==sf.d)&&(sf.t=='a'||x[4]==sf.t),
+OL=[['s','Ventas'],['w','Wishlists'],['d','Descargas'],['c','Cambios']],
+sfs=()=>sheet('Filtrar ventas',f('Listing',dd('l',[[0,'Todos'],...lo()],sf.l))+f('Rebajado',dd('d',[['a','Todos'],['1','Solo rebajados'],['0','Sin rebajar']],sf.d))+f('Licencia',dd('t',[['a','Todas'],['Personal','Personal'],['Profesional','Profesional']],sf.t)),g=>{sf={l:+g('l'),d:g('d'),t:g('t')};render()}),
+ords=()=>sheet('Orden del detalle del día',[0,1,2,3].map(n=>f('Posición '+(n+1),dd('p'+n,OL,(S.do||['s','w','d','c'])[n]))).join(''),g=>{let v=[0,1,2,3].map(n=>g('p'+n));if(new Set(v).size<4)return alert('No repitas elementos'),false;S.do=v;ss()}),
+dayv=i=>{let o={s:D.s.filter(x=>x[0]==i).map(x=>`<div class="row">${RW.s(x)}</div>`),w:D.w.filter(x=>x[0]==i&&!x[2]).map(x=>`<div class="row wl">${RW.w(x)}</div>`),d:D.w.filter(x=>x[0]==i&&x[2]).map(x=>`<div class="row dn">${RW.w(x)}</div>`),c:D.c.filter(x=>x[0]==i).map(x=>`<div class="row">${RW.c(x)}</div>`)};return(S.do||['s','w','d','c']).map(k=>o[k].join('')).join('')||'<p class="mu c">Sin actividad este día</p>'};
 RW.s=x=>lay(x[0],x[1],`<div>${LP(x[4])}</div>`,`<b>${m$(x[2])}</b>${x[3]?'<span class="rb">Rebajado</span>':''}`);
-RW.w=x=>lay(x[0],x[1],`<span class="mu">${x[2]?'Descarga':'Wishlist'}${x[3]>1?' ×'+x[3]:''}</span>`,`${x[4]?tp(x[4],rc(x[4])):''}<span class="mu">${esc(x[5])}</span>`);
-RW.c=x=>lay(x[0],x[1],'','',`<div class="r2">${x[2].map(t=>tg(t)).join('')}${x[4]?tp(esc(x[4]),'#d9dde3','#000'):''}</div>${x[3]?`<p class="nt">${esc(x[3])}</p>`:''}`);
+RW.w=x=>lay(x[0],x[1],`<span class="mu">${x[2]?'Descarga':'Wishlist'}${x[3]>1?' ×'+x[3]:''}</span>`,`${x[4]?`<span class="rgn">${x[4]}</span>`:''}<span class="mu">${esc(x[5])}</span>`);
+RW.c=x=>`<div class="ln"><div class="dd0">${dl(x[0])}</div><div class="cb"><div class="ln2">${th(x[1])}<b class="nm2 big">${nm(x[1])}</b></div><div class="r2">${x[2].map(t=>tg(t)).join('')}${x[4]?tp(esc(x[4]),'#d9dde3','#000'):''}</div>${x[3]?`<p class="nt">${esc(x[3])}</p>`:''}</div></div>`;
 K.tg=x=>['Etiqueta de cambios',f('Nombre',inp('m','text',x?x[0]:'','maxlength="30"'))+f('Color de la etiqueta',cp('o',x?x[1]:'#d9dde3'))+f('Color del texto',cp('q',x?x[2]:'#000000'))+f('Vista previa','<div data-pvl></div>'),g=>{let n=g('m').trim();if(!n)return 0;x&&x[0]!=n&&D.c.forEach(e=>e[2]=e[2].map(t=>t==x[0]?n:t));return[n,g('o'),g('q')]}];
 function render(){R=RR[P]||(RR[P]=dr0(P));$('#m').innerHTML=pg[P]();$('#nv').innerHTML=NV.map(([k,i,t])=>`<button data-p="${k}" class="${P==k||k=='i'&&'ilkg'.includes(P)?'on':''}"><span class="ic">${i}</span>${t}</button>`).join('')}
 const go=p=>{P=p;render();$('#m').scrollTop=0},
 exp=()=>{if(window.Native?.on)return Native.save('savedata_fabdata.txt',JSON.stringify(D)).catch(e=>/cancel/i.test(e?.message)||alert('No se pudo exportar'));let f=new File([JSON.stringify(D)],'savedata_fabdata.txt',{type:'text/plain'});if(navigator.canShare?.({files:[f]}))navigator.share({files:[f]}).catch(()=>{});else{let a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click()}};
-document.onclick=e=>{let an=e.target.closest('a');if(an){if(window.Native?.on){e.preventDefault();Native.open(an.href)}return}let t=e.target.closest('[data-a],[data-e],[data-p]');if(!t)return;let a=t.dataset.a,v=t.dataset.v;
+document.onclick=e=>{let dy=e.target.closest('[data-day]');if(dy&&!e.target.closest('.ov')){sheet(dt(dy.dataset.day),dayv(dy.dataset.day),null);return}let lk=e.target.closest('[data-lk]');if(lk){confirm('¿Quieres salir de la app para abrir el enlace de este listing en Fab?')&&(window.Native?.on?Native.open(lk.dataset.lk):window.open(lk.dataset.lk,'_blank'));return}let an=e.target.closest('a');if(an){if(window.Native?.on){e.preventDefault();Native.open(an.href)}return}let t=e.target.closest('[data-a],[data-e],[data-p]');if(!t)return;let a=t.dataset.a,v=t.dataset.v;
 if(t.dataset.p)return go(t.dataset.p);
 if(t.dataset.e)return form(t.dataset.e,+t.dataset.i);
-({fab:()=>window.Native?.on?Native.open('https://www.fab.com'):window.open('https://www.fab.com','_blank'),gear:()=>go(P=='g'?pv:(pv=P,'g')),add:()=>form(t.dataset.k,-1),rg:rgs,ts:()=>{sS=!sS;render()},wt:()=>{wt=+v;render()},wf:wfs,ct:()=>cs('Colores del tema',[['ac','Color principal'],['a2','Color del degradado']],k=>S[k]||(k=='ac'?'#7c3aed':'#22d3ee'),(k,v)=>S[k]=v),dr:()=>rgs(dr0(v),r=>{(S.dr=S.dr||{})[v]=r;delete RR[v];ss()},'Franja por defecto'),df:()=>{S.df=v;ss();render()},ds:()=>{S.ds=v;ss();render()},zb:()=>{S.zb=+v;ss();ap();render()},cc:()=>cs('Colores del calendario',[['s','Ventas'],['w','Wishlists'],['d','Descargas'],['c','Cambios'],['r','Rebajas']],cc,(k,v)=>(S.cc=S.cc||{})[k]=v),rcs:()=>cs('Colores de las regiones',Object.keys(RC).sort((a,b)=>a.localeCompare(b,'es')).map(k=>[k,k]),rc,(k,v)=>(S.rc=S.rc||{})[k]=v),ai:aix,kf:kfs,
+({fab:()=>window.Native?.on?Native.open('https://www.fab.com'):window.open('https://www.fab.com','_blank'),gear:()=>go(P=='g'?pv:(pv=P,'g')),add:()=>form(t.dataset.k,-1),rg:rgs,ts:()=>{sS=!sS;render()},wt:()=>{wt=+v;render()},wf:wfs,sf:sfs,ord:ords,lk:()=>{S.nolk=+v;ss();render()},ct:()=>cs('Colores del tema',[['ac','Color principal'],['a2','Color del degradado']],k=>S[k]||(k=='ac'?'#7c3aed':'#22d3ee'),(k,v)=>S[k]=v),dr:()=>rgs(dr0(v),r=>{(S.dr=S.dr||{})[v]=r;delete RR[v];ss()},'Franja por defecto'),df:()=>{S.df=v;ss();render()},ds:()=>{S.ds=v;ss();render()},zb:()=>{S.zb=+v;ss();ap();render()},cc:()=>cs('Colores del calendario',[['s','Ventas'],['w','Wishlists'],['d','Descargas'],['c','Cambios'],['r','Rebajas']],cc,(k,v)=>(S.cc=S.cc||{})[k]=v),rcs:()=>cs('Colores de las regiones (gráfico circular)',Object.keys(RC).sort((a,b)=>a.localeCompare(b,'es')).map(k=>[k,k]),rc,(k,v)=>(S.rc=S.rc||{})[k]=v),ai:aix,kf:kfs,
 pm:()=>{if(--V.m<0){V.m=11;V.y--}render()},nm:()=>{if(++V.m>11){V.m=0;V.y++}render()},
 th:()=>{S.th=v;ss();ap();render()},ac:()=>{S.ac=v;ss();ap();render()},fz:()=>{S.fs=+v;ss();ap();render()},ex:exp,im:()=>$('#fi').click()})[a]?.()};
 document.onchange=e=>{if(e.target.id=='lf'){F=+e.target.value;render()}};

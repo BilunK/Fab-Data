@@ -46,7 +46,7 @@ jobs:
       - name: Usar la firma fija del proyecto
         run: |
           mkdir -p ~/.android
-          cp resources/debug.keystore ~/.android/debug.keystore
+          if [ -f resources/debug.keystore ]; then cp resources/debug.keystore ~/.android/debug.keystore; else echo "Sin resources/debug.keystore: se usará una firma nueva"; fi
 
       - name: Compilar APK
         working-directory: android
